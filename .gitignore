@@ -1,0 +1,48 @@
+# =========================
+# Secrets / sensitive data
+# =========================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.secret
+
+# Runtime/generated audio temp
+temp_audio.wav
+temp_tts.mp3
+*.wav
+*.mp3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+ENV/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs / local runtime
+*.log
+logs/
+
+# Test/temp artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/

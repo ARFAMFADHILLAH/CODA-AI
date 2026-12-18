@@ -1,0 +1,13 @@
+python-dotenv
+psutil
+sounddevice
+scipy
+numpy
+keyboard
+groq
+google-genai
+edge-tts
+requests
+pystray
+Pillow
+pyttsx3

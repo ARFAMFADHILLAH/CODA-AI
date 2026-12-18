@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coda - Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Kiri -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="orb-logo"></div>
+                <div class="brand-title">
+                    <h1>CODA</h1>
+                    <span>COMMAND CENTER</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">Command Center</a>
+                <a href="#" class="nav-item">AI Core</a>
+                <a href="#" class="nav-item">Agents</a>
+                <a href="#" class="nav-item">Tasks</a>
+                <a href="#" class="nav-item">Memory</a>
+                <a href="#" class="nav-item">Conversations</a>
+                <a href="#" class="nav-item">Tools & Skills</a>
+                <a href="#" class="nav-item">Workflows</a>
+            </nav>
+            <div class="voice-status-panel">
+                <div class="panel-header">VOICE STATUS</div>
+                <div class="waveform-mini" id="waveformMini">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <button class="mic-btn" id="micBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    Tap to Speak
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <main class="main-content">
+            <!-- Header Atas -->
+            <header class="top-header">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span>SYSTEM STATUS: <strong id="sysStatusText">OPTIMAL</strong></span>
+                </div>
+                <div class="realtime-clock" id="realtimeClock">00:00:00</div>
+                <div class="header-right">
+                    <input type="text" class="search-input" placeholder="Quick search command...">
+                    <div class="notification-icon">🔔</div>
+                    <div class="user-avatar">C</div>
+                </div>
+            </header>
+
+            <!-- Grid Konten Utama -->
+            <div class="dashboard-grid">
+                <!-- Kiri Atas: AI Core Overview -->
+                <section class="card overview-card">
+                    <h2>AI Core Overview</h2>
+                    <ul class="status-list">
+                        <li><span>AI Core</span> <strong class="badge active">Active</strong></li>
+                        <li><span>Memory Vector</span> <strong class="badge">Online</strong></li>
+                        <li><span>Voice Pipeline</span> <strong class="badge active">Connected</strong></li>
+                        <li><span>LLMs Connected</span> <strong class="badge">Gemini / Groq</strong></li>
+                    </ul>
+                </section>
+
+                <!-- Tengah Atas: Hero Coda AI Core Canvas -->
+                <section class="card hero-card">
+                    <h2>Coda AI Core Visualizer</h2>
+                    <div class="canvas-container">
+                        <canvas id="coreCanvas"></canvas>
+                        <div class="core-status-text" id="coreStatusText">STANDBY</div>
+                    </div>
+                </section>
+
+                <!-- Kanan Atas: Live Intelligence Feed -->
+                <section class="card feed-card">
+                    <h2>Live Intelligence Feed</h2>
+                    <div class="feed-log" id="feedLog">
+                        <div class="log-item">[00:00:00] Coda initialized successfully.</div>
+                        <div class="log-item">[00:00:01] System monitor online.</div>
+                    </div>
+                </section>
+
+                <!-- Tengah: Active Agents, Mission Timeline, Quick Commands -->
+                <section class="card mid-card">
+                    <div class="sub-section">
+                        <h3>Active Agents</h3>
+                        <div class="agents-chips">
+                            <span class="chip">Coding Agent</span>
+                            <span class="chip">Research Agent</span>
+                            <span class="chip">Memory Agent</span>
+                            <span class="chip active">System Agent</span>
+                        </div>
+                    </div>
+                    <div class="sub-section">
+                        <h3>Quick Commands</h3>
+                        <div class="quick-btns">
+                            <button class="q-btn" onclick="runCommand('vscode')">Open VS Code</button>
+                            <button class="q-btn" onclick="runCommand('notepad')">Open Notepad</button>
+                            <button class="q-btn" onclick="runCommand('calc')">Calculator</button>
+                            <button class="q-btn" onclick="runCommand('n8n')">Run n8n Sync</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bawah: System Monitor, Memory, LLM Status -->
+                <section class="card monitor-card">
+                    <h2>System Monitor (Real-time)</h2>
+                    <div class="gauges-container">
+                        <div class="gauge">
+                            <div class="gauge-ring" id="cpuRing">
+                                <span id="cpuVal">0%</span>
+                            </div>
+                            <label>CPU USAGE</label>
+                        </div>
+                        <div class="gauge">
+                            <div class="gauge-ring" id="ramRing">
+                                <span id="ramVal">0%</span>
+                            </div>
+                            <label>RAM USAGE</label>
+                        </div>
+                        <div class="gauge">
+                            <div class="gauge-ring" id="diskRing">
+                                <span id="diskVal">0%</span>
+                            </div>
+                            <label>DISK USAGE</label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Bottom Bar -->
+            <footer class="bottom-bar">
+                <div class="network-info">NET: Secure / Localhost</div>
+                <div class="talk-pill" id="talkPill">
+                    <div class="pill-dot"></div>
+                    <span id="pillText">TALK TO CODA — STANDBY</span>
+                </div>
+                <div class="version-info">v2.5-flash</div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
