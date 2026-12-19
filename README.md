@@ -149,18 +149,25 @@ coda/
 ├─ assets/
 │  ├─ coda-banner.svg       # Banner animasi (README)
 │  └─ coda-logo.svg         # Logo animasi (README/app identity)
-├─ web/                     # UI web legacy (tidak dipakai coda.py saat ini)
-│  ├─ index.html
-│  ├─ style.css
-│  └─ app.js
+├─ docs/
+│  ├─ prd.md                # Product Requirement Document
+│  ├─ analisi.md            # Analisis sistem & teknis
+│  └─ security.md           # Kebijakan keamanan & privasi
+├─ legacy/
+│  ├─ web/                  # UI web legacy (tidak dipakai coda.py saat ini)
+│  │  ├─ index.html
+│  │  ├─ style.css
+│  │  └─ app.js
+│  ├─ ui.py                 # UI legacy
+│  ├─ voice_engine.py       # Engine suara alternatif (legacy/opsional)
+│  └─ psutil_monitor.py    # Utility monitor sistem (legacy/opsional)
+├─ scripts/
+│  └─ test_groq.py          # Tes koneksi Groq
 ├─ .env                     # Konfigurasi lokal (RAHASIA, jangan commit)
 ├─ .env.example             # Template env
+├─ .gitignore               # Proteksi file sensitif/temp
 ├─ coda.py                  # Entry point utama (Tkinter + voice + plan mode)
-├─ voice_engine.py          # Engine suara alternatif (legacy/opsional)
 ├─ tools.py                 # Tools: buka app, cari file, rapihin file, n8n
-├─ psutil_monitor.py        # Utility monitor sistem (legacy/opsional)
-├─ ui.py                    # UI legacy
-├─ test_groq.py             # Tes koneksi Groq
 ├─ requirements.txt         # Dependensi Python
 ├─ start_coda.vbs           # Launcher background Windows
 └─ README.md                # Dokumentasi
@@ -239,5 +246,9 @@ coda/
 All rights reserved.
 
 <sub>Gunakan untuk kebutuhan pribadi/internal sesuai ketentuan pemilik proyek.</sub>
+
+<br/><br/>
+
+**Made by Arfa with ❤️**
 
 </div>
